@@ -1,0 +1,13 @@
+{
+  "stats": {
+    "total_checks": 1,
+    "issues_detected": 0,
+    "auto_repairs_triggered": 1,
+    "successful_repairs": 0,
+    "start_time": "2026-04-17T12:20:56.773239",
+    "last_check": "2026-04-17T12:20:56.773348"
+  },
+  "file_count": 0,
+  "template_count": 0,
+  "last_update": "2026-04-17T12:20:56.811713"
+}

@@ -1,13 +1,13 @@
-from fastapi import FastAPI
-import uvicorn
-import os
+import streamlit as st
 
-app = FastAPI()
+def main_hud():
+    st.title("🏛️ citadel-vortex")
+    st.subheader("Alignment 777.1122 | Node Frequency: 17cd")
+    st.sidebar.success("REGISTRY PROTECTED")
+    st.write("Mechanical Reality: Locked. Collision Purged.")
 
-@app.get('/')
-def health():
-    return {'status': 'SUCCESS', 'message': 'TIA Node Active'}
-
-if __name__ == '__main__':
-    # Force-bind to port 7860
-    uvicorn.run(app, host='0.0.0.0', port=int(os.environ.get('PORT', 7860)))
+# Explicit unique pathing to kill the 'Multiple Pages' error
+pg = st.navigation([
+    st.Page(main_hud, title="Command HUD", icon="🛰️", url_path="node_hub_17cd")
+])
+pg.run()
