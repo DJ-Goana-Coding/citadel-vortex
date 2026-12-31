@@ -263,8 +263,9 @@ class TestGenesisBoilerBoilAndWeld:
         test_source.mkdir()
 
         boiler.sources = [str(test_source)]
-        # Try to write to root (should fail without permissions)
-        boiler.output_bin = "/invalid_path/output.tar.gz"
+        # Point output_bin at an existing directory (cross-platform unwritable target:
+        # PermissionError on Windows, IsADirectoryError on POSIX)
+        boiler.output_bin = str(temp_dir)
 
         with pytest.raises((IOError, OSError, tarfile.TarError)):
             boiler.boil_and_weld()
